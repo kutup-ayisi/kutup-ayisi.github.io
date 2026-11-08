@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polar Bear Games</title>
+<meta name="description" content="Independent mobile games by Polar Bear Games. Support, contact and privacy policies for each game.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo-180.png">
+<meta name="theme-color" content="#050b26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --zemin: #050b26; --kart: #0c1640; --yazi: #f2f7ff; --solgun: #a3b4dc; --volt: #c8ff00; --buz: #3de6ff; --nane: #5dffb0; --mor: #9d6bff; --mavi: #4d8bff; --cizgi: #22306a; }
+  body { background: radial-gradient(130% 80% at 50% 0%, #1d47b8 0%, #0b1d5c 38%, #050b26 75%) fixed; }
+  .marka { display: flex; align-items: center; gap: 12px; }
+  .marka img { width: 64px; height: 64px; filter: drop-shadow(0 0 14px rgba(61,230,255,.5)); }
+  .games { display: flex; align-items: center; gap: 8px; margin-top: 5px; font: 800 13px "Barlow Condensed", system-ui, sans-serif;
+           letter-spacing: .6em; color: var(--buz); }
+  .games::after { content: ""; width: 40px; height: 2px; background: linear-gradient(90deg, var(--buz), transparent); }
+  @media (max-width: 480px) { .marka img { width: 52px; height: 52px; } }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--zemin); color: var(--yazi); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+  /* 3B sahne: spot ışıkları altında beş kaide */
+  #sahne { position: relative; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; touch-action: pan-y; }
+  #sahne canvas { display: block; width: 100%; height: 100%; }
+  .baslik { position: absolute; left: 0; right: 0; top: 0; padding: 22px 16px; pointer-events: none; z-index: 2;
+            max-width: 1200px; margin: 0 auto; }
+  .baslik h1 { font: 800 clamp(26px, 7vw, 34px)/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: 4px; margin: 0; text-transform: uppercase;
+                background: linear-gradient(180deg, #ffffff 30%, #b9efff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .baslik p { margin: 10px 0 0; color: var(--solgun); font-size: 14px; }
+  .etiket { position: absolute; left: 0; top: 0; transform: translate(-50%, 0); text-align: center; pointer-events: none;
+            white-space: nowrap; opacity: 0; transition: opacity .6s, color .3s; z-index: 2; }
+  .etiket b { display: block; font: 800 20px/1.1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: 2px; }
+  .etiket span { font-size: 12px; color: var(--solgun); letter-spacing: .5px; }
+  .etiket.bos b { font-size: 15px; }
+  .etiket.aktif b { color: var(--volt); }
+  .asagi { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 2; color: var(--solgun);
+           font: 600 14px "Barlow Condensed", system-ui, sans-serif; letter-spacing: 2px; text-decoration: none; text-transform: uppercase; }
+  .ipucu { position: absolute; left: 50%; bottom: 46px; transform: translateX(-50%); color: #7f8fb8; font-size: 12px; z-index: 2;
+           display: none; pointer-events: none; }
+  .webglyok #sahne { display: none; }
+
+  /* dil seçici (sağ üst) */
+  .baslik, .dil { direction: ltr; }
+  .dil { position: absolute; top: 22px; right: 16px; z-index: 4; }
+  .dil > button { font: 600 15px "Barlow Condensed", system-ui, sans-serif; letter-spacing: 2px; color: var(--yazi); cursor: pointer;
+                  background: rgba(12,22,64,.72); border: 1px solid rgba(61,230,255,.45); border-radius: 999px; padding: 8px 14px;
+                  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  .dil > button:hover { border-color: var(--buz); }
+  .dil ul { position: absolute; right: 0; top: 46px; list-style: none; margin: 0; padding: 6px; min-width: 176px;
+            background: rgba(9,17,52,.96); border: 1px solid var(--cizgi); border-radius: 14px; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .dil li button { display: flex; justify-content: space-between; gap: 12px; width: 100%; padding: 9px 12px; border: 0; border-radius: 10px;
+                   background: transparent; color: var(--yazi); font: 15px system-ui, sans-serif; cursor: pointer; text-align: left; }
+  .dil li button small { color: var(--solgun); font-size: 12px; letter-spacing: 1px; }
+  .dil li button:hover { background: rgba(61,230,255,.12); }
+  .dil li button[aria-selected="true"] { color: var(--buz); }
+  .etiket em { display: block; font-style: normal; font-size: 11px; color: var(--volt); letter-spacing: .4px; margin-top: 3px; }
+
+  /* sahnenin altı: düz liste (sahne açılmazsa da her şey burada) */
+  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 56px; }
+  h2 { font: 800 18px "Barlow Condensed", system-ui, sans-serif; letter-spacing: 2px; text-transform: uppercase; color: var(--solgun); margin: 0 0 12px; }
+  .oyun { display: flex; gap: 18px; align-items: center; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 16px;
+          padding: 16px; color: inherit; text-decoration: none; }
+  .oyun:hover { border-color: var(--buz); }
+  .oyun img { width: 88px; height: 88px; border-radius: 20px; flex: none; }
+  .oyun b { display: block; font: 800 26px/1.1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: 1.5px; }
+  .oyun span { color: var(--solgun); font-size: 15px; }
+  .oyun em { display: block; font-style: normal; color: var(--buz); font-size: 14px; margin-top: 4px; }
+  .yakinda { border: 1px dashed rgba(61,230,255,.35); border-radius: 16px; padding: 16px; margin-top: 12px; color: var(--solgun); text-align: center; }
+  section { margin-top: 32px; }
+  a { color: var(--buz); overflow-wrap: anywhere; }
+  footer { color: var(--solgun); font-size: 13px; margin-top: 36px; }
+</style>
+<noscript><style>#sahne { display: none; }</style></noscript>
+</head>
+<body>
+<div id="sahne">
+  <div class="baslik">
+    <div class="marka"><img src="logo.svg" alt="Polar Bear Games logo"><div><h1>Polar Bear</h1><span class="games">GAMES</span></div></div>
+    <p dir="auto" data-i="tagline">Independent mobile games</p>
+  </div>
+  <div class="dil" id="dil"><button type="button" id="dilDugme" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span id="dilKod">EN</span> ▾</button><ul id="dilListe" role="listbox" hidden></ul></div>
+  <div id="etiketler"></div>
+  <div class="ipucu" id="ipucu" data-i="swipe">← swipe →</div>
+  <a class="asagi" href="#oyunlar" data-i="gamesContact">Games &amp; contact ↓</a>
+</div>
+
+<main id="oyunlar">
+  <h2 data-i="gamesH">Games</h2>
+  <a class="oyun" href="risingten/">
+    <img src="risingten/icon.png" alt="Rising Ten icon">
+    <div>
+      <b>RISING TEN</b>
+      <span data-i="rtDesc">A football career and life game made by a former professional footballer.</span>
+      <em data-i="rtLinks">Support · Privacy &rarr;</em>
+    </div>
+  </a>
+  <div class="yakinda" data-i="more">More games coming</div>
+
+  <section>
+    <h2 data-i="contactH">Contact</h2>
+    <p><span data-i="contactP">Questions about a game? Write to us:</span><br>
+      <a href="mailto:toprak.ucar66@gmail.com">toprak.ucar66@gmail.com</a></p>
+    <p data-i="eachGame">Each game has its own support page and privacy policy.</p>
+  </section>
+
+  <footer>© 2026 Polar Bear Games</footer>
+</main>
+
+<script>
+  // ---- Diller: oyunla aynı 8 dil. Seçim tarayıcıda saklanır (oyunun sayfası da okur).
+  var DILLER = {
+    en: { ad: 'English', tagline: 'Independent mobile games', gamesContact: 'Games & contact ↓', swipe: '← swipe →', comingSoon: 'COMING SOON',
+          rtAlt: 'Football career & life game', storeSoon: 'Coming soon to the App Store & Google Play', gamesH: 'Games',
+          rtDesc: 'A football career and life game made by a former professional footballer.', rtLinks: 'Support · Privacy →',
+          more: 'More games coming', contactH: 'Contact', contactP: 'Questions about a game? Write to us:',
+          eachGame: 'Each game has its own support page and privacy policy.' },
+    tr: { ad: 'Türkçe', tagline: 'Bağımsız mobil oyunlar', gamesContact: 'Oyunlar ve iletişim ↓', swipe: '← kaydır →', comingSoon: 'YAKINDA',
+          rtAlt: 'Futbol kariyeri ve hayat oyunu', storeSoon: "Yakında App Store ve Google Play'de", gamesH: 'Oyunlar',
+          rtDesc: 'Eski bir profesyonel futbolcunun yaptığı futbol kariyeri ve hayat oyunu.', rtLinks: 'Destek · Gizlilik →',
+          more: 'Yeni oyunlar yolda', contactH: 'İletişim', contactP: 'Bir oyunla ilgili sorun mu var? Bize yaz:',
+          eachGame: 'Her oyunun kendi destek sayfası ve gizlilik politikası var.' },
+    es: { ad: 'Español', tagline: 'Juegos móviles independientes', gamesContact: 'Juegos y contacto ↓', swipe: '← desliza →', comingSoon: 'PRÓXIMAMENTE',
+          rtAlt: 'Carrera futbolística y de vida', storeSoon: 'Próximamente en App Store y Google Play', gamesH: 'Juegos',
+          rtDesc: 'Un juego de carrera futbolística y de vida creado por un exfutbolista profesional.', rtLinks: 'Soporte · Privacidad →',
+          more: 'Más juegos en camino', contactH: 'Contacto', contactP: '¿Preguntas sobre un juego? Escríbenos:',
+          eachGame: 'Cada juego tiene su propia página de soporte y política de privacidad.' },
+    de: { ad: 'Deutsch', tagline: 'Unabhängige Mobile Games', gamesContact: 'Spiele & Kontakt ↓', swipe: '← wischen →', comingSoon: 'DEMNÄCHST',
+          rtAlt: 'Fußball-Karriere- und Lebensspiel', storeSoon: 'Bald im App Store und bei Google Play', gamesH: 'Spiele',
+          rtDesc: 'Ein Fußball-Karriere- und Lebensspiel von einem ehemaligen Fußballprofi.', rtLinks: 'Support · Datenschutz →',
+          more: 'Weitere Spiele folgen', contactH: 'Kontakt', contactP: 'Fragen zu einem Spiel? Schreib uns:',
+          eachGame: 'Jedes Spiel hat eine eigene Support-Seite und Datenschutzerklärung.' },
+    it: { ad: 'Italiano', tagline: 'Giochi mobile indipendenti', gamesContact: 'Giochi e contatti ↓', swipe: '← scorri →', comingSoon: 'IN ARRIVO',
+          rtAlt: 'Carriera calcistica e di vita', storeSoon: 'Presto su App Store e Google Play', gamesH: 'Giochi',
+          rtDesc: 'Un gioco di carriera calcistica e di vita creato da un ex calciatore professionista.', rtLinks: 'Supporto · Privacy →',
+          more: 'Altri giochi in arrivo', contactH: 'Contatti', contactP: 'Domande su un gioco? Scrivici:',
+          eachGame: 'Ogni gioco ha la sua pagina di supporto e la sua informativa sulla privacy.' },
+    fr: { ad: 'Français', tagline: 'Jeux mobiles indépendants', gamesContact: 'Jeux et contact ↓', swipe: '← balaie →', comingSoon: 'BIENTÔT',
+          rtAlt: 'Carrière de footballeur et vie', storeSoon: "Bientôt sur l'App Store et Google Play", gamesH: 'Jeux',
+          rtDesc: 'Un jeu de carrière de footballeur et de vie, créé par un ancien footballeur professionnel.', rtLinks: 'Assistance · Confidentialité →',
+          more: "D'autres jeux arrivent", contactH: 'Contact', contactP: 'Une question sur un jeu ? Écris-nous :',
+          eachGame: "Chaque jeu a sa propre page d'assistance et sa politique de confidentialité." },
+    pt: { ad: 'Português', tagline: 'Jogos mobile independentes', gamesContact: 'Jogos e contato ↓', swipe: '← deslize →', comingSoon: 'EM BREVE',
+          rtAlt: 'Carreira no futebol e vida', storeSoon: 'Em breve na App Store e no Google Play', gamesH: 'Jogos',
+          rtDesc: 'Um jogo de carreira no futebol e de vida, criado por um ex-jogador profissional.', rtLinks: 'Suporte · Privacidade →',
+          more: 'Mais jogos a caminho', contactH: 'Contato', contactP: 'Dúvidas sobre um jogo? Escreva para nós:',
+          eachGame: 'Cada jogo tem sua própria página de suporte e política de privacidade.' },
+    ar: { ad: 'العربية', tagline: 'ألعاب جوال مستقلة', gamesContact: 'الألعاب والتواصل ↓', swipe: '← اسحب →', comingSoon: 'قريبًا',
+          rtAlt: 'مسيرة كروية وحياة', storeSoon: 'قريبًا على App Store وGoogle Play', gamesH: 'الألعاب',
+          rtDesc: 'لعبة مسيرة كروية وحياة صنعها لاعب كرة قدم محترف سابق.', rtLinks: 'الدعم · الخصوصية ←',
+          more: 'ألعاب جديدة في الطريق', contactH: 'تواصل معنا', contactP: 'لديك سؤال عن لعبة؟ راسلنا:',
+          eachGame: 'لكل لعبة صفحة دعم وسياسة خصوصية خاصة بها.' }
+  };
+  function dilBul() {
+    var k = null; try { k = localStorage.getItem('pbg_dil'); } catch (e) {}
+    if (k && DILLER[k]) return k;
+    var l = (navigator.languages || [navigator.language || 'en']);
+    for (var i = 0; i < l.length; i++) { var c = String(l[i]).slice(0, 2).toLowerCase(); if (DILLER[c]) return c; }
+    return 'en';
+  }
+  window.dilUygula = function (kod) {
+    var d = DILLER[kod] || DILLER.en; window.aktifDil = kod;
+    document.documentElement.lang = kod; document.documentElement.dir = kod === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i]').forEach(function (e) { var v = d[e.getAttribute('data-i')]; if (v) e.textContent = v; });
+    document.getElementById('dilKod').textContent = kod.toUpperCase();
+    document.querySelectorAll('#dilListe button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-dil') === kod ? 'true' : 'false'); });
+    try { localStorage.setItem('pbg_dil', kod); } catch (e) {}
+  };
+  (function () {
+    var liste = document.getElementById('dilListe'), dugme = document.getElementById('dilDugme');
+    Object.keys(DILLER).forEach(function (k) {
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('data-dil', k); b.setAttribute('role', 'option');
+      b.innerHTML = '<span></span><small>' + k.toUpperCase() + '</small>'; b.firstChild.textContent = DILLER[k].ad;
+      b.addEventListener('click', function () { window.dilUygula(k); kapat(); });
+      li.appendChild(b); liste.appendChild(li);
+    });
+    function kapat() { liste.hidden = true; dugme.setAttribute('aria-expanded', 'false'); }
+    dugme.addEventListener('click', function (e) { e.stopPropagation(); liste.hidden = !liste.hidden; dugme.setAttribute('aria-expanded', String(!liste.hidden)); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.dil')) kapat(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(); });
+    window.dilUygula(dilBul());
+  })();
+</script>
+<script>
+  // Sahne 5 saniyede açılmazsa (WebGL yok, CDN engelli) 3B alan gizlenir, düz liste kalır.
+  setTimeout(function () { if (!window.__sahneBasladi) document.documentElement.classList.add('webglyok'); }, 5000);
+</script>
+<script type="importmap">
+  { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+// ---- Vitrin: 5 kaide. Yeni oyun = boş (null) yuvaya bir kayıt. Orta yuva (2) en önde.
+const YUVALAR = [
+  null,
+  null,
+  { ad: 'RISING TEN', url: 'risingten/', ikon: 'risingten/icon-1024.jpg', arka: 'risingten/kart-arka.jpg' },
+  null,
+  null,
+];
+const VOLT = 0xc8ff00;
+const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const kap = document.getElementById('sahne');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });   // saydam: arkada sayfanın gece göğü
+} catch (e) {
+  document.documentElement.classList.add('webglyok');
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+kap.prepend(renderer.domElement);
+window.__sahneBasladi = true;
+
+const sahne = new THREE.Scene();
+sahne.fog = new THREE.Fog(0x050b26, 16, 40);
+const kamera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+sahne.add(new THREE.HemisphereLight(0x4d7be0, 0x050b26, 0.6));
+
+// Zemin: koyu, hafif parlak (spotların sıcak noktası düşsün)
+const zeminMaske = (() => {   // zemin kenara doğru söner: ufuk çizgisi çıkmaz, gece göğüne karışır
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0.35, '#fff'); gr.addColorStop(1, '#000');
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
+})();
+const zemin = new THREE.Mesh(new THREE.CircleGeometry(30, 72),
+  new THREE.MeshStandardMaterial({ color: 0x0a1846, roughness: 0.3, metalness: 0.35, transparent: true, alphaMap: zeminMaske, depthWrite: false }));
+zemin.rotation.x = -Math.PI / 2;
+sahne.add(zemin);
+
+// Kodla çizilen dokular
+function radyal(ic, dis) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d'); const gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gr.addColorStop(0, ic); gr.addColorStop(1, dis); g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const havuzDoku = radyal('rgba(255,255,255,1)', 'rgba(255,255,255,0)');
+const golgeDoku = radyal('rgba(0,0,0,0.9)', 'rgba(0,0,0,0)');
+
+function cerceveDokusu(renk) {
+  // yuvarlak köşeli, parlayan çizgi (kartın 1/1.43'ü)
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d');
+  const x = 77, y = 77, w = 358, h = 358, r = 64;
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+  g.strokeStyle = renk; g.shadowColor = renk; g.lineWidth = 7;
+  for (const b of [46, 22, 8]) { g.shadowBlur = b; g.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+// Gökte kuzey ışıkları (logodaki gibi camgöbeği -> nane -> mor) ve yıldızlar
+const kutupMat = new THREE.ShaderMaterial({
+  uniforms: { t: { value: 0 }, guc: { value: 0 } },
+  vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `
+    uniform float t; uniform float guc; varying vec2 vUv;
+    vec3 renk(float x) { vec3 a = vec3(0.24, 0.90, 1.0), b = vec3(0.36, 1.0, 0.69), c = vec3(0.62, 0.42, 1.0);
+      return x < 0.5 ? mix(a, b, x * 2.0) : mix(b, c, x * 2.0 - 1.0); }
+    float bant(float m, float k) { return exp(-pow((vUv.y - m) / k, 2.0)); }
+    void main() {
+      float x = vUv.x;
+      float m1 = 0.5 + 0.1 * sin(x * 5.0 + t * 0.25) + 0.04 * sin(x * 13.0 - t * 0.4);
+      float m2 = 0.72 + 0.07 * sin(x * 4.0 - t * 0.2 + 1.7) + 0.03 * sin(x * 11.0 + t * 0.35);
+      float perde = 0.6 + 0.4 * sin(x * 90.0 + sin(x * 7.0 + t * 0.3) * 4.0);
+      float a = (bant(m1, 0.08) * 0.9 + bant(m2, 0.05) * 0.5) * perde;
+      a *= smoothstep(0.0, 0.18, x) * smoothstep(1.0, 0.82, x);
+      gl_FragColor = vec4(renk(clamp(x + 0.08 * sin(t * 0.1), 0.0, 1.0)), a * guc * 0.6);
+    }`,
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+});
+const kutup = new THREE.Mesh(new THREE.PlaneGeometry(76, 24), kutupMat);
+kutup.position.set(0, 11, -32); sahne.add(kutup);
+const YILDIZ = 360, yildizPos = new Float32Array(YILDIZ * 3);
+for (let n = 0; n < YILDIZ; n++) {
+  yildizPos[n * 3] = (Math.random() - 0.5) * 90; yildizPos[n * 3 + 1] = 3 + Math.random() * 26; yildizPos[n * 3 + 2] = -34 - Math.random() * 6;
+}
+const yildizGeo = new THREE.BufferGeometry(); yildizGeo.setAttribute('position', new THREE.BufferAttribute(yildizPos, 3));
+const yildizMat = new THREE.PointsMaterial({ size: 0.1, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, fog: false });
+sahne.add(new THREE.Points(yildizGeo, yildizMat));
+
+// Arkada stüdyonun logosu: hafifçe süzülen, parlayan pano
+const logoGrup = new THREE.Group(); logoGrup.position.set(0, 6.2, -9); sahne.add(logoGrup);
+const logoHale = new THREE.Mesh(new THREE.PlaneGeometry(8, 8), new THREE.MeshBasicMaterial({ map: havuzDoku, color: 0x3de6ff,
+  transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+logoGrup.add(logoHale);
+const logoMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false, fog: false });
+const logoPano = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 3.6), logoMat); logoPano.position.z = 0.02; logoGrup.add(logoPano);
+const logoResmi = new Image();
+logoResmi.onload = () => {
+  const c = document.createElement('canvas'); c.width = c.height = 1024;
+  c.getContext('2d').drawImage(logoResmi, 0, 0, 1024, 1024);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  logoMat.map = t; logoMat.needsUpdate = true;
+};
+logoResmi.src = 'logo.svg';
+
+async function soruDokusu() {
+  try { await document.fonts.load('800 150px "Barlow Condensed"'); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = '#101a40'; g.fillRect(0, 0, 512, 512);
+  g.strokeStyle = 'rgba(61,230,255,0.4)'; g.lineWidth = 6; g.setLineDash([22, 16]);
+  g.strokeRect(40, 40, 432, 432);
+  g.fillStyle = 'rgba(238,242,232,0.85)'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '800 230px "Barlow Condensed", system-ui, sans-serif'; g.fillText('?', 256, 228);
+  g.fillStyle = 'rgba(61,230,255,0.95)'; g.font = '800 54px "Barlow Condensed", system-ui, sans-serif';
+  g.fillText('SOON', 256, 400);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+
+// Işık konisi: kenara ve aşağıya doğru sönen saydam koni (sahte hacimsel ışık)
+function isikKonisi(boy, yaricap, renk) {
+  const geo = new THREE.CylinderGeometry(0.06, yaricap, boy, 48, 1, true);
+  geo.translate(0, -boy / 2, 0);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { renk: { value: new THREE.Color(renk) }, guc: { value: 0 }, boy: { value: boy } },
+    vertexShader: `
+      uniform float boy; varying vec3 vN; varying vec3 vV; varying float vY;
+      void main() {
+        vec4 mv = modelViewMatrix * vec4(position, 1.0);
+        vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); vY = -position.y / boy;
+        gl_Position = projectionMatrix * mv;
+      }`,
+    fragmentShader: `
+      uniform vec3 renk; uniform float guc; varying vec3 vN; varying vec3 vV; varying float vY;
+      void main() {
+        float kenar = pow(abs(dot(vN, vV)), 2.2);
+        float boyca = pow(1.0 - vY, 1.4) * smoothstep(0.0, 0.06, vY);
+        gl_FragColor = vec4(renk, kenar * boyca * guc * 0.32);
+      }`,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+  });
+  return new THREE.Mesh(geo, mat);
+}
+
+const ISIK_BOY = 8.2;
+const kaideMat = new THREE.MeshStandardMaterial({ color: 0x121c44, roughness: 0.4, metalness: 0.5 });
+const yanMat = new THREE.MeshStandardMaterial({ color: 0x1a2654, roughness: 0.25, metalness: 0.7 });
+const bosOnMatP = soruDokusu().then(t => new THREE.MeshStandardMaterial({ map: t, roughness: 0.5, metalness: 0.1,
+  emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.12 }));
+
+const kaideler = [];
+const RENKLER = [0x3de6ff, 0x9d6bff, 0, 0x5dffb0, 0x4d8bff];   // logonun kuzey ışığı renkleri   // boş yuvaların spot renkleri (ortada oyunun kendi ışığı)
+YUVALAR.forEach((oyun, i) => {
+  const RENK = RENKLER[i];
+  const grup = new THREE.Group();
+  sahne.add(grup);
+
+  const kaide = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 1.02, 0.9, 64), kaideMat);
+  kaide.position.y = 0.45; grup.add(kaide);
+  const halka = new THREE.Mesh(new THREE.TorusGeometry(0.93, 0.018, 8, 120),
+    new THREE.MeshBasicMaterial({ color: oyun ? VOLT : RENK, toneMapped: false }));
+  halka.rotation.x = Math.PI / 2; halka.position.y = 0.9; grup.add(halka);
+
+  // Zemindeki ışık havuzu + kaidenin üstündeki yumuşak gölge
+  const havuz = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 4.4),
+    new THREE.MeshBasicMaterial({ map: havuzDoku, color: oyun ? 0xf4ffd6 : RENK, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+  havuz.rotation.x = -Math.PI / 2; havuz.position.y = 0.003; grup.add(havuz);
+  const golge = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.5),
+    new THREE.MeshBasicMaterial({ map: golgeDoku, transparent: true, depthWrite: false }));
+  golge.rotation.x = -Math.PI / 2; golge.position.y = 0.905; grup.add(golge);
+
+  // Ürün: yuvarlak köşeli oyun kartı (önü ikon ya da "?")
+  const RT_BOY = 1.75;
+  const boy = oyun ? RT_BOY : 1.4, kartY = oyun ? 2.12 : 1.95;
+  const kart = new THREE.Mesh(new RoundedBoxGeometry(boy, boy, 0.2, 6, 0.16), [yanMat, yanMat, yanMat, yanMat, yanMat, yanMat]);
+  kart.position.y = kartY; grup.add(kart);
+  let yorunge = null, cerceve = null;
+  if (oyun) {
+    // Net doku: 1024 px ikon önde, oyunun logosu arkada (kart ara ara tam tur döner)
+    const yukle = (yol, bitti) => new THREE.TextureLoader().load(yol, t => {
+      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); bitti(t);
+    });
+    const yuzler = [yanMat, yanMat, yanMat, yanMat, yanMat, yanMat];
+    const yuzKoy = (n, t) => { yuzler[n] = new THREE.MeshStandardMaterial({ map: t, roughness: 0.32, metalness: 0.05,
+      emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.3 }); kart.material = yuzler.slice(); };
+    yukle(oyun.ikon, t => yuzKoy(4, t));
+    yukle(oyun.arka, t => yuzKoy(5, t));
+    // Kartın arkasında parlayan volt çerçeve
+    cerceve = new THREE.Mesh(new THREE.PlaneGeometry(boy * 1.43, boy * 1.43), new THREE.MeshBasicMaterial({ map: cerceveDokusu('#c8ff00'),
+      transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    cerceve.position.z = -0.14; kart.add(cerceve);
+    // Kartın çevresinde dönen volt kıvılcımlar
+    const N = 54, yp = new Float32Array(N * 3);
+    for (let n = 0; n < N; n++) {
+      const a = n / N * Math.PI * 2, r = 1.35 + (n % 3) * 0.08;
+      yp[n * 3] = Math.cos(a) * r; yp[n * 3 + 1] = Math.sin(a * 3) * 0.12 + (n % 5 - 2) * 0.05; yp[n * 3 + 2] = Math.sin(a) * r * 0.45;
+    }
+    const yg = new THREE.BufferGeometry(); yg.setAttribute('position', new THREE.BufferAttribute(yp, 3));
+    yorunge = new THREE.Points(yg, new THREE.PointsMaterial({ size: 0.055, color: VOLT, transparent: true, opacity: 0,
+      blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    yorunge.position.y = kartY; grup.add(yorunge);
+  } else {
+    bosOnMatP.then(on => { kart.material = [yanMat, yanMat, yanMat, yanMat, on, yanMat]; });
+  }
+
+  // Spot ışığı (gölgesiz: telefonda hafif kalsın) + ışık konisi
+  const spot = new THREE.SpotLight(oyun ? 0xf6ffe0 : RENK, 0, 0, 0.36, 0.55, 1.6);
+  spot.position.set(0, ISIK_BOY, 0.35); grup.add(spot);
+  spot.target.position.set(0, 1.4, 0); grup.add(spot.target);
+  const koni = isikKonisi(ISIK_BOY, 1.75, oyun ? 0xf2ffcc : RENK);
+  koni.position.set(0, ISIK_BOY, 0); grup.add(koni);
+  // Lamba gövdesi (yukarıda küçük parlak disk)
+  const lamba = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.18, 24),
+    new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false }));
+  lamba.position.set(0, ISIK_BOY + 0.05, 0); grup.add(lamba);
+
+  // Etiket (HTML)
+  const et = document.createElement('div');
+  et.className = 'etiket' + (oyun ? '' : ' bos');
+  et.innerHTML = oyun ? `<b>${oyun.ad}</b><span data-i="rtAlt"></span><em data-i="storeSoon"></em>` : '<b data-i="comingSoon"></b>';
+  if (!oyun) et.querySelector('b').style.color = '#' + new THREE.Color(RENK).getHexString();
+  document.getElementById('etiketler').appendChild(et);
+  if (window.dilUygula) window.dilUygula(window.aktifDil || 'en');
+
+  const sira = Math.abs(i - 2);                    // ışıklar dıştan içe yanar, ortadaki en son
+  kaideler.push({ oyun, grup, kart, kartY, cerceve, yorunge, spot, koni, havuz, halka, lamba, et, i,
+    acilis: (2 - sira) * 0.35 + 0.35 + (oyun ? 0.45 : 0), hedefGuc: oyun ? 95 : 55, uzerinde: 0 });
+});
+
+// Işık huzmesindeki toz
+const TOZ = 70 * YUVALAR.length;
+const tozPos = new Float32Array(TOZ * 3);
+const tozHiz = new Float32Array(TOZ);
+const tozGeo = new THREE.BufferGeometry();
+tozGeo.setAttribute('position', new THREE.BufferAttribute(tozPos, 3));
+const toz = new THREE.Points(tozGeo, new THREE.PointsMaterial({ size: 0.028, color: 0xdff6ff, transparent: true, opacity: 0,
+  blending: THREE.AdditiveBlending, depthWrite: false }));
+sahne.add(toz);
+function tozuDagit() {
+  for (let n = 0; n < TOZ; n++) {
+    const k = kaideler[n % kaideler.length].grup.position;
+    const y = Math.random() * (ISIK_BOY - 1);
+    const r = Math.sqrt(Math.random()) * (0.15 + 1.5 * (1 - y / ISIK_BOY));
+    const a = Math.random() * Math.PI * 2;
+    tozPos[n * 3] = k.x + Math.cos(a) * r; tozPos[n * 3 + 1] = y + 0.3; tozPos[n * 3 + 2] = k.z + Math.sin(a) * r;
+    tozHiz[n] = 0.04 + Math.random() * 0.08;
+  }
+  tozGeo.attributes.position.needsUpdate = true;
+}
+
+// ---- Yerleşim: genişte beşi birden, darda üçü (parmakla kaydırılır)
+let aralik = 2.9, gorunen = 5, panSinir = 0;
+const bakis = new THREE.Vector3(0, 2.2, -0.9);
+let kameraUzak = 14;
+function yerlestir() {
+  const w = kap.clientWidth, h = kap.clientHeight, en = w / h;
+  renderer.setSize(w, h, false);
+  kamera.aspect = en;
+  gorunen = en < 0.9 ? 3 : 5;
+  aralik = en < 0.9 ? 2.5 : 2.9;
+  bakis.y = en < 0.9 ? 3.1 : 2.2;                // dik ekranda vitrin ortaya insin
+  kaideler.forEach((k, i) => {
+    const s = i - 2;
+    k.grup.position.set(s * aralik, 0, -Math.abs(s) * 0.85 - s * s * 0.22);
+  });
+  const genislik = (gorunen - 1) * aralik + 2.8;
+  const yariYatay = Math.atan(Math.tan(THREE.MathUtils.degToRad(kamera.fov / 2)) * en);
+  kameraUzak = Math.max(8.5, genislik / 2 / Math.tan(yariYatay) + 0.4);
+  panSinir = (5 - gorunen) / 2 * aralik;
+  document.getElementById('ipucu').style.display = gorunen < 5 ? 'block' : 'none';
+  kamera.updateProjectionMatrix();
+  tozuDagit();
+}
+yerlestir();
+addEventListener('resize', yerlestir);
+
+// ---- Girdi: fare paralaksı, dokunarak kaydırma, üstüne gelince ışık, tıklayınca oyuna git
+const fare = new THREE.Vector2(0, 0), isin = new THREE.Raycaster();
+let paralaksX = 0, paralaksY = 0, pan = 0, panHedef = 0, uzerindeki = null;
+let suruk = null;
+function ndc(e) {
+  const r = renderer.domElement.getBoundingClientRect();
+  fare.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+}
+function isabet() {
+  isin.setFromCamera(fare, kamera);
+  const hedefler = kaideler.flatMap(k => [k.kart]);
+  const h = isin.intersectObjects(hedefler, false)[0];
+  return h ? kaideler.find(k => k.kart === h.object) : null;
+}
+renderer.domElement.addEventListener('pointermove', e => {
+  ndc(e);
+  if (e.pointerType === 'mouse') { paralaksX = fare.x; paralaksY = fare.y; }
+  if (suruk && e.pointerType !== 'mouse') {
+    const dx = e.clientX - suruk.x;
+    if (Math.abs(dx) > 8) suruk.kaydi = true;
+    panHedef = THREE.MathUtils.clamp(suruk.pan - dx / kap.clientWidth * aralik * 2.2, -panSinir, panSinir);
+  }
+  uzerindeki = isabet();
+  renderer.domElement.style.cursor = uzerindeki && uzerindeki.oyun ? 'pointer' : 'default';
+});
+renderer.domElement.addEventListener('pointerdown', e => { ndc(e); suruk = { x: e.clientX, pan: panHedef, kaydi: false }; });
+renderer.domElement.addEventListener('pointerup', e => {
+  ndc(e);
+  const k = isabet();
+  if (suruk && !suruk.kaydi && k && k.oyun) location.href = k.oyun.url;
+  else if (suruk && !suruk.kaydi && k && gorunen < 5) panHedef = THREE.MathUtils.clamp(k.grup.position.x, -panSinir, panSinir);
+  suruk = null;
+});
+renderer.domElement.addEventListener('pointerleave', () => { uzerindeki = null; suruk = null; });
+
+// ---- Döngü (sahne görünmüyorsa durur)
+const saat = new THREE.Clock();
+let calisiyor = true;
+new IntersectionObserver(([g]) => { calisiyor = g.isIntersecting; if (calisiyor) { saat.getDelta(); dongu(); } }).observe(kap);
+const ekran = new THREE.Vector3();
+
+function titreme(t, acilis) {
+  // Açılışta lamba bir iki kez kekeler, sonra yanar
+  const g = t - acilis;
+  if (g < 0) return 0;
+  if (azHareket || g > 0.5) return Math.min(1, azHareket ? 1 : (g - 0.5) * 4 + 0.6);
+  return (g < 0.08 || (g > 0.18 && g < 0.26)) ? 0.7 : 0.05;
+}
+
+function dongu() {
+  if (!calisiyor) return;
+  requestAnimationFrame(dongu);
+  const dt = Math.min(saat.getDelta(), 0.05), t = saat.elapsedTime;
+
+  kutupMat.uniforms.t.value = t;
+  kutupMat.uniforms.guc.value = Math.min(1, t / 2.5);
+  yildizMat.opacity = Math.min(0.85, t * 0.5) * (0.85 + 0.15 * Math.sin(t * 1.7));
+  const logoAcik = logoMat.map ? THREE.MathUtils.clamp((t - 1.6) / 1.2, 0, 1) : 0;
+  logoMat.opacity = logoAcik;
+  logoHale.material.opacity = logoAcik * (0.32 + 0.08 * Math.sin(t * 1.3));
+  logoGrup.position.y = 6.2 + (azHareket ? 0 : Math.sin(t * 0.6) * 0.1);
+  pan += (panHedef - pan) * Math.min(1, dt * 6);
+  const px = azHareket ? 0 : paralaksX, py = azHareket ? 0 : paralaksY;
+  kamera.position.set(pan + px * 0.9, 2.6 + py * 0.4, kameraUzak);
+  kamera.lookAt(bakis.x + pan, bakis.y, bakis.z);
+
+  let tozGuc = 0;
+  kaideler.forEach(k => {
+    const yan = titreme(t, k.acilis);
+    const ust = k === uzerindeki ? 1 : 0;
+    k.uzerinde += (ust - k.uzerinde) * Math.min(1, dt * 8);
+    const guc = yan * (1 + k.uzerinde * (k.oyun ? 0.45 : 0.6));
+    k.spot.intensity = k.hedefGuc * guc;
+    k.koni.material.uniforms.guc.value = guc * (k.oyun ? 1.15 : 1.05);
+    k.havuz.material.opacity = guc * (k.oyun ? 0.42 : 0.32);
+    k.lamba.material.color.setScalar(Math.min(1, guc) * (k.oyun ? 1 : 0.7));
+    if (k.oyun) k.halka.material.color.setHex(VOLT).multiplyScalar(0.35 + 0.65 * Math.min(1, guc));
+    tozGuc += guc;
+
+    // Kart süzülür, döner; üstüne gelince kameraya döner ve yükselir
+    const sakin = azHareket ? 0 : 1;
+    const salinim = Math.sin(t * 0.7 + k.i * 1.3) * 0.35 * sakin;
+    let tur = 0;   // oyun kartı her 9 sn'de bir tam tur döner, arkasındaki logo görünür
+    if (k.oyun && !azHareket) { const f = (t - k.acilis - 3) % 9; if (f > 0 && f < 1.8) { const u = f / 1.8; tur = (u * u * (3 - 2 * u)) * Math.PI * 2; } }
+    k.kart.rotation.y = THREE.MathUtils.lerp(salinim + tur, 0, k.uzerinde);
+    k.kart.position.y = k.kartY + Math.sin(t * 1.1 + k.i) * 0.06 * sakin + k.uzerinde * 0.14;
+    if (k.cerceve) k.cerceve.material.opacity = Math.min(1, yan) * (0.55 + 0.25 * Math.sin(t * 2.2) + k.uzerinde * 0.3);
+    if (k.yorunge) { k.yorunge.rotation.y = t * 0.55; k.yorunge.position.y = k.kart.position.y; k.yorunge.material.opacity = Math.min(1, yan) * 0.9; }
+
+    // Etiket: kaidenin önünde
+    ekran.set(k.grup.position.x, -0.05, k.grup.position.z + 1.15).project(kamera);
+    const x = (ekran.x * 0.5 + 0.5) * kap.clientWidth, y = (-ekran.y * 0.5 + 0.5) * kap.clientHeight;
+    k.et.style.transform = `translate(${x}px, ${y}px) translate(-50%, 0)`;
+    k.et.style.opacity = Math.min(1, yan) * (ekran.x > -1.1 && ekran.x < 1.1 ? 1 : 0);
+    k.et.classList.toggle('aktif', k.uzerinde > 0.5 && !!k.oyun);
+  });
+
+  // Toz yükselir, tepeye varınca dibe döner
+  for (let n = 0; n < TOZ; n++) {
+    tozPos[n * 3 + 1] += tozHiz[n] * dt;
+    if (tozPos[n * 3 + 1] > ISIK_BOY - 0.5) tozPos[n * 3 + 1] = 0.3;
+  }
+  tozGeo.attributes.position.needsUpdate = true;
+  toz.material.opacity = Math.min(0.55, tozGuc / kaideler.length * 0.6);
+
+  renderer.render(sahne, kamera);
+}
+dongu();
+</script>
+</body>
+</html>

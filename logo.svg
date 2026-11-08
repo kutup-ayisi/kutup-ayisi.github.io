@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+<defs>
+    <radialGradient id="gok" cx=".5" cy=".2" r=".9">
+      <stop offset="0" stop-color="#2457d6"/><stop offset=".4" stop-color="#0f2a7a"/><stop offset=".75" stop-color="#071440"/><stop offset="1" stop-color="#040a26"/>
+    </radialGradient>
+    <linearGradient id="kutup" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3de6ff"/><stop offset=".45" stop-color="#5dffb0"/><stop offset="1" stop-color="#9d6bff"/>
+    </linearGradient>
+    <radialGradient id="kurk" cx=".5" cy=".36" r=".68">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f1faff"/><stop offset="1" stop-color="#c4e5f6"/>
+    </radialGradient>
+    <radialGradient id="kulakIc" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#9ad3ec"/><stop offset="1" stop-color="#5ea6d4"/></radialGradient>
+    <linearGradient id="agiz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6ecf8"/></linearGradient>
+    <linearGradient id="buzOn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2fdff"/><stop offset=".3" stop-color="#b9e8fa"/><stop offset=".68" stop-color="#5fa9de"/><stop offset="1" stop-color="#1f4f9c"/>
+    </linearGradient>
+    <linearGradient id="kar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e0f4ff"/></linearGradient>
+    <linearGradient id="pati" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d2eaf7"/></linearGradient>
+    <linearGradient id="dag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5cc4"/><stop offset="1" stop-color="#0c2160"/></linearGradient>
+    <linearGradient id="halka" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3de6ff"/><stop offset=".5" stop-color="#4d8bff"/><stop offset="1" stop-color="#b06bff"/>
+    </linearGradient>
+    <radialGradient id="vinyet" cx=".5" cy=".45" r=".6"><stop offset=".62" stop-color="#020618" stop-opacity="0"/><stop offset="1" stop-color="#020618" stop-opacity=".55"/></radialGradient>
+    <filter id="bulanik8" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="bulanik3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter>
+    <filter id="parilti" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+    <clipPath id="daireKes"><circle cx="200" cy="200" r="184"/></clipPath>
+    <mask id="hilal"><circle cx="98" cy="94" r="15" fill="#fff"/><circle cx="105" cy="88" r="13" fill="#000"/></mask>
+    <path id="kafaSekli" d="M100 52 C142 52 166 80 166 112 C166 148 136 168 100 168 C64 168 34 148 34 112 C34 80 58 52 100 52 Z"/>
+    <path id="isilti" d="M0 -14 L3 -3 L14 0 L3 3 L0 14 L-3 3 L-14 0 L-3 -3 Z"/>
+
+    
+  </defs>
+      <!-- dış parıltı -->
+      <circle cx="200" cy="200" r="186" fill="none" stroke="url(#halka)" stroke-width="12" filter="url(#parilti)" opacity=".85"/>
+      <g clip-path="url(#daireKes)">
+        <rect width="400" height="400" fill="url(#gok)"/>
+        <!-- kuzey ışıkları -->
+        <g filter="url(#bulanik8)">
+          <path d="M-30 172 C40 112 110 178 190 128 S320 58 430 108 L430 152 C330 112 270 188 190 172 S50 152 -30 218 Z" fill="url(#kutup)" opacity=".6"/>
+          <path d="M-30 122 C60 72 140 122 220 82 S340 42 430 72 L430 96 C340 72 260 122 210 114 S70 102 -30 152 Z" fill="url(#kutup)" opacity=".38"/>
+        </g>
+        <path d="M30 168 C80 130 120 160 170 138" stroke="#bfffe6" stroke-width="1.5" fill="none" opacity=".35"/>
+        <path d="M230 112 C280 82 330 88 380 98" stroke="#d8ccff" stroke-width="1.5" fill="none" opacity=".3"/>
+        <!-- yıldızlar -->
+        <g fill="#ffffff">
+          <circle cx="62" cy="150" r="1.4" opacity=".8"/><circle cx="140" cy="58" r="1.8"/><circle cx="252" cy="44" r="1.3" opacity=".7"/>
+          <circle cx="292" cy="150" r="1.2" opacity=".7"/><circle cx="352" cy="140" r="1.6" opacity=".9"/><circle cx="182" cy="96" r="1.1" opacity=".6"/>
+          <circle cx="44" cy="208" r="1.2" opacity=".6"/><circle cx="214" cy="30" r="1.5" opacity=".8"/><circle cx="330" cy="200" r="1.1" opacity=".6"/>
+          <circle cx="120" cy="120" r="1" opacity=".5"/><circle cx="270" cy="96" r="1" opacity=".55"/>
+        </g>
+        <use href="#isilti" transform="translate(316 86) scale(.95)" fill="#ffffff"/>
+        <use href="#isilti" transform="translate(52 96) scale(.45)" fill="#ffffff" opacity=".8"/>
+        <!-- hilal -->
+        <circle cx="98" cy="94" r="22" fill="#fff4cf" opacity=".22" filter="url(#bulanik3)"/>
+        <circle cx="98" cy="94" r="15" fill="#fff4cf" mask="url(#hilal)"/>
+        <!-- uzak buzdağları -->
+        <path d="M-10 266 L28 230 L56 246 L92 204 L126 242 L150 228 L176 266 Z" fill="url(#dag)"/>
+        <path d="M224 266 L260 224 L286 240 L318 198 L352 236 L378 220 L410 252 L410 266 Z" fill="url(#dag)"/>
+        <path d="M92 204 L104 222 L96 238 Z M318 198 L330 216 L322 232 Z M28 230 L36 240 L30 250 Z" fill="#6fa8f0" opacity=".55"/>
+        <!-- ayı -->
+        <g transform="translate(75 64) scale(1.25)">
+          <use href="#kafaSekli" fill="#3de6ff" opacity=".5" filter="url(#bulanik3)" transform="translate(100 112) scale(1.07) translate(-100 -112)"/>
+          <circle cx="60" cy="62" r="24" fill="#3de6ff" opacity=".45" filter="url(#bulanik3)"/>
+          <circle cx="140" cy="62" r="24" fill="#3de6ff" opacity=".45" filter="url(#bulanik3)"/>
+          <circle cx="60" cy="62" r="21" fill="url(#kurk)"/><circle cx="140" cy="62" r="21" fill="url(#kurk)"/>
+          <circle cx="61" cy="64" r="10.5" fill="url(#kulakIc)"/><circle cx="139" cy="64" r="10.5" fill="url(#kulakIc)"/>
+          <use href="#kafaSekli" fill="url(#kurk)"/>
+          <!-- tüy perçemi ve yanak tüyleri -->
+          <path d="M86 58 Q91 42 97 55 Q101 38 106 55 Q112 43 115 59 Z" fill="#ffffff"/>
+          <path d="M37 108 L26 116 L38 121 L28 130 L41 132 L34 141 L46 140 Z" fill="#e6f5fd"/>
+          <path d="M163 108 L174 116 L162 121 L172 130 L159 132 L166 141 L154 140 Z" fill="#e6f5fd"/>
+          <!-- gözler -->
+          <ellipse cx="77" cy="104" rx="12" ry="10" fill="#d4ecf8"/><ellipse cx="123" cy="104" rx="12" ry="10" fill="#d4ecf8"/>
+          <circle cx="77" cy="104" r="7.2" fill="#0b1530"/><circle cx="123" cy="104" r="7.2" fill="#0b1530"/>
+          <circle cx="79.6" cy="101.4" r="2.5" fill="#ffffff"/><circle cx="125.6" cy="101.4" r="2.5" fill="#ffffff"/>
+          <circle cx="74.6" cy="107" r="1.2" fill="#ffffff" opacity=".8"/><circle cx="120.6" cy="107" r="1.2" fill="#ffffff" opacity=".8"/>
+          <!-- yanak pembesi -->
+          <ellipse cx="60" cy="125" rx="10" ry="5.5" fill="#ff8fc7" opacity=".32"/><ellipse cx="140" cy="125" rx="10" ry="5.5" fill="#ff8fc7" opacity=".32"/>
+          <!-- ağız bölgesi, burun, ağız -->
+          <ellipse cx="100" cy="135" rx="32" ry="24" fill="url(#agiz)"/>
+          <path d="M86 120 Q100 112 114 120 Q108 133 100 134 Q92 133 86 120 Z" fill="#0b1530"/>
+          <ellipse cx="96" cy="119.5" rx="5.5" ry="2.4" fill="#ffffff" opacity=".75"/>
+          <path d="M100 134 V140 M90 142 Q100 150 110 142" stroke="#0b1530" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- buz kütlesi -->
+        <path d="M-10 270 L48 259 L96 266 L140 257 L200 263 L258 255 L306 264 L352 256 L410 267 V410 H-10 Z" fill="url(#buzOn)"/>
+        <path d="M-10 270 L48 259 L70 332 L-10 362 Z" fill="#ffffff" opacity=".2"/>
+        <path d="M96 266 L140 257 L120 314 L70 332 Z" fill="#0b3a7a" opacity=".14"/>
+        <path d="M140 257 L200 263 L176 342 L120 314 Z" fill="#ffffff" opacity=".24"/>
+        <path d="M200 263 L258 255 L270 322 L176 342 Z" fill="#ffffff" opacity=".1"/>
+        <path d="M258 255 L306 264 L330 332 L270 322 Z" fill="#0b3a7a" opacity=".2"/>
+        <path d="M306 264 L352 256 L410 267 L410 362 L330 332 Z" fill="#ffffff" opacity=".15"/>
+        <path d="M176 342 L190 376 M120 314 L104 352 M270 322 L286 362 M70 332 L58 372" stroke="#4f9bd6" stroke-width="2" opacity=".55" fill="none"/>
+        <path d="M150 300 L196 292 M232 296 L262 304" stroke="#ffffff" stroke-width="2.5" opacity=".55" stroke-linecap="round"/>
+        <!-- kar kapağı ve buz sarkıtları -->
+        <path d="M-10 270 L48 259 L96 266 L140 257 L200 263 L258 255 L306 264 L352 256 L410 267 L410 279 C380 275 360 283 340 273 C320 281 300 277 282 271 C262 279 240 269 222 275 C200 283 180 273 160 277 C140 271 120 283 98 277 C80 273 64 283 46 273 C30 279 10 275 -10 283 Z" fill="url(#kar)"/>
+        <path d="M84 277 l4 13 l4 -13 Z M118 281 l3 9 l3 -9 Z M208 278 l4 14 l4 -14 Z M296 274 l3 10 l3 -10 Z M330 276 l4 12 l4 -12 Z" fill="#e3f6ff"/>
+        <!-- patiler -->
+        <ellipse cx="140" cy="276" rx="30" ry="9" fill="#2f6fb3" opacity=".3" filter="url(#bulanik3)"/>
+        <ellipse cx="260" cy="276" rx="30" ry="9" fill="#2f6fb3" opacity=".3" filter="url(#bulanik3)"/>
+        <ellipse cx="140" cy="264" rx="30" ry="15" fill="url(#pati)"/>
+        <ellipse cx="260" cy="264" rx="30" ry="15" fill="url(#pati)"/>
+        <path d="M127 257 v8 M140 255 v9 M153 257 v8 M247 257 v8 M260 255 v9 M273 257 v8" stroke="#bcdcee" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M124 274 q2 5 4 0 M138 276 q2 5 4 0 M152 274 q2 5 4 0 M244 274 q2 5 4 0 M258 276 q2 5 4 0 M272 274 q2 5 4 0" stroke="#0b1530" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <!-- buzda parıltı -->
+        <use href="#isilti" transform="translate(332 300) scale(.6)" fill="#ffffff"/>
+        <use href="#isilti" transform="translate(66 304) scale(.45)" fill="#ffffff" opacity=".9"/>
+        <!-- kar taneleri -->
+        <g fill="#ffffff" opacity=".85">
+          <circle cx="70" cy="186" r="2"/><circle cx="118" cy="232" r="1.6"/><circle cx="300" cy="182" r="2.2"/><circle cx="340" cy="232" r="1.6"/>
+          <circle cx="248" cy="70" r="1.8"/><circle cx="160" cy="34" r="1.5"/><circle cx="364" cy="120" r="1.4"/><circle cx="30" cy="250" r="1.6"/>
+        </g>
+        <rect width="400" height="400" fill="url(#vinyet)"/>
+      </g>
+      <circle cx="200" cy="200" r="186" fill="none" stroke="url(#halka)" stroke-width="7"/>
+      <circle cx="200" cy="200" r="180" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".2"/>
+    </svg>

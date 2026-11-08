@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rising Ten — Football Career</title>
+<meta name="description" content="Rising Ten: a football career and life game made by a former professional footballer. Support, contact and privacy policy.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --zemin: #0b0f0c; --kart: #141a16; --yazi: #eef2e8; --solgun: #9aa396; --volt: #c8ff00; --cizgi: #26302a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--zemin); color: var(--yazi); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 56px; }
+  .ust { display: flex; gap: 20px; align-items: center; }
+  .ust img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
+  h1 { font: 800 44px/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: 3px; margin: 0; }
+  h1 b { color: var(--volt); font-weight: 800; }
+  .slogan { color: var(--solgun); margin: 6px 0 0; }
+  .diller { margin: 24px 0 4px; display: flex; gap: 8px; }
+  .diller button { font: 600 15px "Barlow Condensed", system-ui, sans-serif; letter-spacing: 1.5px; padding: 6px 16px; border-radius: 999px;
+                   border: 1px solid var(--cizgi); background: transparent; color: var(--yazi); cursor: pointer; }
+  .diller button[aria-pressed="true"] { background: var(--volt); border-color: var(--volt); color: #0b0f0c; }
+  section { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px; padding: 20px; margin-top: 16px; }
+  h2 { font: 800 22px "Barlow Condensed", system-ui, sans-serif; letter-spacing: 1.5px; text-transform: uppercase; color: var(--volt); margin: 0 0 10px; }
+  p { margin: 0 0 10px; }
+  a { color: var(--volt); overflow-wrap: anywhere; }
+  .eposta { display: inline-block; margin: 4px 0 8px; padding: 10px 16px; border-radius: 10px; background: var(--volt); color: #0b0f0c;
+            font-weight: 700; text-decoration: none; }
+  details { border-top: 1px solid var(--cizgi); padding: 10px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { color: var(--solgun); margin: 8px 0 0; }
+  footer { color: var(--solgun); font-size: 13px; margin-top: 28px; }
+  @media (max-width: 480px) { .ust img { width: 72px; height: 72px; border-radius: 16px; } h1 { font-size: 36px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="ust">
+    <img src="icon.png" alt="Rising Ten icon">
+    <div>
+      <h1>RISING <b>TEN</b></h1>
+      <p class="slogan" data-dil="en">Every legend starts as a kid's dream.</p>
+      <p class="slogan" data-dil="tr" lang="tr">Her efsane bir çocuğun rüyasıyla başlar.</p>
+    </div>
+  </div>
+
+  <div class="diller">
+    <button type="button" data-sec="en" aria-pressed="true">ENGLISH</button>
+    <button type="button" data-sec="tr" aria-pressed="false">TÜRKÇE</button>
+  </div>
+
+  <div data-dil="en">
+    <section>
+      <h2>The game</h2>
+      <p>You're 11. You chalked a 10 on the neighbourhood wall and made a promise to your best friend.</p>
+      <p>Rising Ten is a football career and life game made by a former professional footballer. Play the key moments of every match yourself — penalties, free kicks, one-on-ones — and live everything off the pitch: transfers, family, love, fame. It plays fully offline, in 8 languages.</p>
+      <p>Coming to the App Store and Google Play.</p>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Questions, a bug, or an idea? Write to us. Please include your device model, the game language and what happened — a screenshot helps.</p>
+      <a class="eposta" href="mailto:toprak.ucar66@gmail.com?subject=Rising%20Ten%20support">toprak.ucar66@gmail.com</a>
+    </section>
+
+    <section>
+      <h2>FAQ</h2>
+      <details><summary>Do I need an internet connection?</summary>
+        <p>No. The whole game runs on your phone, even in airplane mode. The internet is only used for ads; rewarded videos are always your choice.</p></details>
+      <details><summary>Where is my career saved?</summary>
+        <p>Only on your device. Deleting the game deletes your saves; there is no cloud backup yet.</p></details>
+      <details><summary>How do I start a new career?</summary>
+        <p>The welcome screen has three career slots. Tap an empty slot to start a new career; to delete a slot, tap its × twice.</p></details>
+      <details><summary>How do I change the language?</summary>
+        <p>Open Settings (the gear icon) and choose a language. The game is available in English, Turkish, Spanish, German, Italian, French, Portuguese and Arabic.</p></details>
+      <details><summary>How do I change my ad and privacy choices?</summary>
+        <p>In the game: Settings &gt; Privacy options. On iPhone, tracking permission is in Settings &gt; Privacy &amp; Security &gt; Tracking.</p></details>
+      <details><summary>Are the clubs and players real?</summary>
+        <p>No. All clubs, players and celebrities in the game are fictional.</p></details>
+    </section>
+
+    <section>
+      <h2>Privacy</h2>
+      <p>We don't ask for your name, e-mail or location, and your save stays on your phone. Read the full <a href="privacy.html">privacy policy</a>.</p>
+    </section>
+  </div>
+
+  <div data-dil="tr" lang="tr">
+    <section>
+      <h2>Oyun</h2>
+      <p>11 yaşındasın. Mahalle duvarına tebeşirle bir 10 çizdin ve en yakın arkadaşına bir söz verdin.</p>
+      <p>Rising Ten, eski bir profesyonel futbolcunun yaptığı bir futbol kariyeri ve hayat oyunu. Her maçın kritik anlarını (penaltı, frikik, 1'e 1) kendin oynarsın, saha dışında da transferi, aileyi, aşkı, şöhreti yaşarsın. Tamamen internetsiz oynanır, 8 dilde.</p>
+      <p>Yakında App Store ve Google Play'de.</p>
+    </section>
+
+    <section id="destek">
+      <h2>Destek</h2>
+      <p>Sorun, hata ya da öneri mi? Bize yaz. Telefonunun modelini, oyunun dilini ve ne olduğunu yazarsan çok yardımcı olur; ekran görüntüsü de ekleyebilirsin.</p>
+      <a class="eposta" href="mailto:toprak.ucar66@gmail.com?subject=Rising%20Ten%20destek">toprak.ucar66@gmail.com</a>
+    </section>
+
+    <section>
+      <h2>Sık sorulanlar</h2>
+      <details><summary>İnternet gerekir mi?</summary>
+        <p>Hayır. Oyunun tamamı telefonunda çalışır, uçak modunda bile. İnternet yalnız reklam için kullanılır; ödüllü videoyu izleyip izlememek hep senin seçimin.</p></details>
+      <details><summary>Kariyerim nerede kayıtlı?</summary>
+        <p>Yalnız telefonunda. Oyunu silersen kayıtların da silinir; şimdilik bulut yedeği yok.</p></details>
+      <details><summary>Yeni kariyere nasıl başlarım?</summary>
+        <p>Karşılama ekranında üç kariyer yuvası var. Boş yuvaya dokunup yeni kariyer başlatırsın; bir yuvayı silmek için × işaretine iki kez dokun.</p></details>
+      <details><summary>Dili nasıl değiştiririm?</summary>
+        <p>Ayarlar'ı (dişli simgesi) aç ve dili seç. Oyun Türkçe, İngilizce, İspanyolca, Almanca, İtalyanca, Fransızca, Portekizce ve Arapça.</p></details>
+      <details><summary>Reklam ve gizlilik tercihimi nasıl değiştiririm?</summary>
+        <p>Oyunda: Ayarlar &gt; Gizlilik seçenekleri. iPhone'da izleme izni: Ayarlar &gt; Gizlilik ve Güvenlik &gt; İzleme.</p></details>
+      <details><summary>Kulüpler ve oyuncular gerçek mi?</summary>
+        <p>Hayır. Oyundaki bütün kulüpler, oyuncular ve ünlüler kurgudur.</p></details>
+    </section>
+
+    <section>
+      <h2>Gizlilik</h2>
+      <p>Adını, e-postanı ya da konumunu istemeyiz; kaydın telefonunda kalır. <a href="privacy.html#tr">Gizlilik politikasının</a> tamamı.</p>
+    </section>
+  </div>
+
+  <footer>© 2026 <a href="../">Polar Bear Games</a> · Rising Ten · <a href="privacy.html">Privacy Policy / Gizlilik Politikası</a></footer>
+</main>
+<script>
+  (function () {
+    var dugmeler = document.querySelectorAll('.diller button');
+    function sec(dil) {
+      document.documentElement.lang = dil;
+      document.querySelectorAll('[data-dil]').forEach(function (e) { e.hidden = e.getAttribute('data-dil') !== dil; });
+      dugmeler.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-sec') === dil ? 'true' : 'false'); });
+    }
+    dugmeler.forEach(function (b) { b.addEventListener('click', function () { sec(b.getAttribute('data-sec')); }); });
+    var kayit = null; try { kayit = localStorage.getItem('pbg_dil'); } catch (e) {}
+    var tr = kayit ? kayit === 'tr' : ((navigator.language || '').toLowerCase().indexOf('tr') === 0 || location.hash === '#destek');
+    sec(tr ? 'tr' : 'en');
+  })();
+</script>
+</body>
+</html>
