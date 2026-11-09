@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Polar Bear Games</title>
-<meta name="description" content="Independent mobile games by Polar Bear Games. Support, contact and privacy policies for each game.">
+<title>Kutup Ayısı</title>
+<meta name="description" content="Independent mobile games by Kutup Ayısı. Support, contact and privacy policies for each game.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo-180.png">
 <meta name="theme-color" content="#050b26">
@@ -19,7 +19,7 @@
   .games { display: flex; align-items: center; gap: 8px; margin-top: 5px; font: 800 13px "Barlow Condensed", system-ui, sans-serif;
            letter-spacing: .6em; color: var(--buz); }
   .games::after { content: ""; width: 40px; height: 2px; background: linear-gradient(90deg, var(--buz), transparent); }
-  @media (max-width: 480px) { .marka img { width: 52px; height: 52px; } }
+  @media (max-width: 480px) { .marka img { width: 52px; height: 52px; } .games { font-size: 11px; letter-spacing: .32em; } .games::after { display: none; } .baslik { padding-right: 92px; } }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--zemin); color: var(--yazi); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 
@@ -28,7 +28,7 @@
   #sahne canvas { display: block; width: 100%; height: 100%; }
   .baslik { position: absolute; left: 0; right: 0; top: 0; padding: 22px 16px; pointer-events: none; z-index: 2;
             max-width: 1200px; margin: 0 auto; }
-  .baslik h1 { font: 800 clamp(26px, 7vw, 34px)/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: 4px; margin: 0; text-transform: uppercase;
+  .baslik h1 { font: 800 clamp(24px, 6.4vw, 34px)/1 "Barlow Condensed", system-ui, sans-serif; letter-spacing: 4px; margin: 0; text-transform: uppercase;
                 background: linear-gradient(180deg, #ffffff 30%, #b9efff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .baslik p { margin: 10px 0 0; color: var(--solgun); font-size: 14px; }
   .etiket { position: absolute; left: 0; top: 0; transform: translate(-50%, 0); text-align: center; pointer-events: none;
@@ -79,7 +79,7 @@
 <body>
 <div id="sahne">
   <div class="baslik">
-    <div class="marka"><img src="logo.svg" alt="Polar Bear Games logo"><div><h1>Polar Bear</h1><span class="games">GAMES</span></div></div>
+    <div class="marka"><img src="logo.svg" alt="Kutup Ayısı logo"><div><h1>Kutup Ayısı</h1><span class="games">OYUN STÜDYOSU</span></div></div>
     <p dir="auto" data-i="tagline">Independent mobile games</p>
   </div>
   <div class="dil" id="dil"><button type="button" id="dilDugme" aria-haspopup="listbox" aria-expanded="false" aria-label="Language"><span id="dilKod">EN</span> ▾</button><ul id="dilListe" role="listbox" hidden></ul></div>
@@ -107,7 +107,7 @@
     <p data-i="eachGame">Each game has its own support page and privacy policy.</p>
   </section>
 
-  <footer>© 2026 Polar Bear Games</footer>
+  <footer>© 2026 Kutup Ayısı</footer>
 </main>
 
 <script>
